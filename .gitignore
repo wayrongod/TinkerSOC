@@ -1,0 +1,11 @@
+__pycache__/
+*.sqlite*
+*.db*
+.env*
+*.log
+alerts.json
+ssh-events.json
+*.pem
+
+*.ndjson
+!examples/*.ndjson

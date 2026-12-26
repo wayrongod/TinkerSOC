@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>TinkerSOC · SSH</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><b>Tinker<em>SOC</em></b><small>v0.1.0</small>
+<nav><button id="demo">Демо</button><button id="save">Скачать JSON</button><button id="open">Импорт файла</button><input id="file" type="file"  hidden></nav></header>
+<div class="hero">
+<div class="intro">
+<small id="source"></small>
+<h1>Подозрительные входы<span class="cursor" aria-hidden="true"></span></h1>
+<p>Правило SSH · Успешный вход после 5 и более отказов за 2 минуты с одного IP, на один сервер и под одним логином.</p>
+</div>
+<div class="art"><canvas width="352" height="144" id="tinker" role="img" aria-label="Логотип TinkerOS в стиле ASCII">TinkerOS</canvas></div>
+</div>
+<div class="tools" id="tools" hidden>
+<label>История · UTC<select id="history"><option value="">Демо</option></select></label>
+<label>Год журнала<input id="year" type="number" min="1970" max="2099"></label>
+<label>Часовой пояс<select id="zone"></select></label>
+<button id="sync">Запросить Wazuh</button>
+</div>
+<p id="hint">Для импорта Linux, Wazuh и истории SQLite запусти python3 server.py и открой http://127.0.0.1:8765/. Здесь доступен JSON.</p>
+<div id="error" role="alert"></div>
+<section><div><span>События</span><strong id="total"></strong></div><div><span>Серверы</span><strong id="hosts"></strong></div><div><span>Срабатывания</span><strong id="hits"></strong></div></section>
+<article class="plots">
+<aside><h2>Входы по времени <small>UTC</small></h2>
+<div class="legend"><span class="fail" id="failed"></span><em id="accepted"></em></div>
+<div id="bars"></div><div class="row" id="axis"></div></aside>
+<aside><h2>Отказы по серверам</h2><div id="ranking"></div></aside>
+</article>
+<article><aside><h2>Срабатывания</h2><div id="list"></div></aside>
+<aside><h2>Хронология · UTC</h2><p id="who"></p><ul id="timeline"></ul></aside></article>
+<details><summary>Как читать результат</summary><p>Срабатывание стоит проверить. Пользователь мог несколько раз ошибиться при вводе пароля. Сверь время и адрес с владельцем учётной записи. Кнопка «Скачать JSON» сохраняет исходные события для повторной проверки. В серверном режиме нормализованные записи сохраняются в локальной SQLite. Год и часовой пояс применяются к записям без этих данных.</p></details>
+</main>
+<script src="correlate.js"></script>
+<script src="app.js"></script>
+</html>
