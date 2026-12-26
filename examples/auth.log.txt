@@ -1,0 +1,6 @@
+Feb 16 17:20:00 web-01 sshd[510]: Failed password for alex from 192.0.2.4 port 4022 ssh2
+Feb 16 17:20:10 web-01 sshd[511]: Failed password for alex from 192.0.2.4 port 4022 ssh2
+Feb 16 17:20:20 web-01 sshd[512]: Failed password for alex from 192.0.2.4 port 4022 ssh2
+Feb 16 17:20:30 web-01 sshd[513]: Failed password for alex from 192.0.2.4 port 4022 ssh2
+Feb 16 17:20:40 web-01 sshd[514]: Failed password for alex from 192.0.2.4 port 4022 ssh2
+Feb 16 17:20:50 web-01 sshd[515]: Accepted password for alex from 192.0.2.4 port 4022 ssh2
